@@ -162,6 +162,13 @@ Use one of three prefixes, in lowercase, followed by a colon and a short descrip
 
 Keep the description short and specific. `update: stuff` and `changes` will not be accepted.
 
+## How to submit
+
+Once `PROPOSAL.md` is merged into `main`, one member per group submits by sending an email to **`me@mussab.tech`**:
+
+- **Subject format:** `AI Lab Task 03 Proposal - <Repository Name>` (for example, `AI Lab Task 03 Proposal - AI-F26-Project-007-012-031`)
+- **What to include:** your group repository link and the exact `PROPOSAL.md` file from the `main` branch. (No specific email body format is required.)
+
 ## Done when
 
 - [ ] `PROPOSAL.md` is on `main` with every section filled in.
@@ -170,5 +177,6 @@ Keep the description short and specific. `update: stuff` and `changes` will not 
 - [ ] Every member has at least one commit, using the `add:`, `update:` or `fix:` format.
 - [ ] Each member's work was merged through a pull request from their own branch.
 - [ ] No keys or private details are in the repository.
+- [ ] One member has emailed the repository link and the exact `PROPOSAL.md` from `main` to `me@mussab.tech`.
 
 Your instructor will review the proposal and tell you if anything needs changing before you start building.
