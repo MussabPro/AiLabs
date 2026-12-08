@@ -1,73 +1,143 @@
-# Project Title
-
+# Project Title:
+AI Chatbot for Students
 <!-- Copy this whole file into PROPOSAL.md in your repository. Replace every [square bracket]
      with your own text, then delete all of these comments. -->
 
 ## Team
 
 | Name        | Roll Number        | GitHub                        |
-| ----------- | ------------------ | ----------------------------- |
-| [Full name] | [Full roll number] | [https://github.com/username] |
-
+| Muhammad Siddique Haider| 24014119-115 | https://github.com/haidersiddique606-code|
+| Sadia Bibi | 24014119-197| [https://github.com/sadiabibi659-rgb |
+| Urooj Fatima | 24014119-065 | https://github.com/areejfatimah418-alt
 ## Idea
 
-**One sentence:** [What does your agent do?]
+**One sentence:** An AI chatbot that helps students understand difficult topics and answer academic questions.
 
-**Who uses it and why:** [Who has this problem, and what is painful about it today? Two or three sentences.]
+**Who uses it and why:**Students use this chatbot to get quick answers, understand difficult topics, and receive study assistance. It helps them save time and learn more easily.
 
 ## Agent Design
 
-**What it perceives (input):** [Where does it get information? A website, files, an API, the user?]
+**What it perceives (input):** It receives questions and messages from students through a chat interface.
 
-**How it decides:** [Rules, calculations, a model, a search? Be specific.]
+**How it decides:** It uses an AI language model to understand the student's question and generate a relevant answer.
 
-**What it does (output / action):** [What does it produce or change?]
+**What it does (output / action):** It provides answers, explains difficult topics, and gives study-related guidance to students
 
 ### Diagram
 
-<!-- Replace this starter with your own flowchart (steps and decisions). One clear flowchart is enough. -->
+        [ Student ]
+             |
+             v
+ [ Open AI Student Chatbot ]
+             |
+             v
+     [ Enter Question ] <---------------+
+             |                          |
+             v                          |
+ [ AI Agent Receives Question ]         |
+             |                          |
+             v                          |
+     [ Analyze Question ]               |
+             |                          |
+             v                          |
+ [ Retrieve Information from           |
+   Knowledge Base ]                     |
+             |                          |
+             v                          |
+ [ Process Question Using AI Model ]    |
+             |                          |
+             v                          |
+     < Answer Available? >              |
+        |            |                  |
+       Yes           No                 |
+        v            v                  |
+ [ Generate     [ Show Error            |
+   Answer ]       Message ]             |
+        |            |                  |
+        v            |                  |
+ [ Display Answer    |                  |
+   to Student ]      |                  |
+        |            |                  |
+        +-----+------+                  |
+              v                         |
+   < Ask Another Question? > --Yes------+
+              |
+              No
+              v
+      [ End Session ]
 
 ```mermaid
 flowchart TD
-    A["User starts the agent"] --> B["Perceive: fetch data from website / API / files"]
-    B --> C{"Decide: condition or rule?"}
-    C -- "Yes" --> D["Act: take action A"]
-    C -- "No" --> E["Act: take action B"]
-    D --> F["Show / save result"]
-    E --> F
-```
+    A["Student opens AI Chatbot"] --> B["Enter question"]
+    B --> C["Send question to AI Agent"]
+    C --> D["Process question using AI"]
+    D --> E{"Is the question valid?"}
+    E -->|Yes| F["Generate answer"]
+    E -->|No| G["Ask student to re-enter question"]
+    F --> H["Display answer to student"]
+    G --> B
+    H --> I["Student asks another question"]
+    I --> B
 
+#
 ## Tools and Libraries
 
-| Need              | What we will use                        |
-| ----------------- | --------------------------------------- |
-| [Getting data]    | [e.g. requests, BeautifulSoup]          |
-| [Processing]      | [e.g. Pandas, NumPy]                    |
-| [Decision making] | [e.g. rules, a local model, OpenRouter] |
-| [Output]          | [e.g. terminal, a file, Pygame window]  |
+| Need | What we will use |
+|---|---|
+| Getting data | Student questions and study-related information |
+| Processing | Python |
+| Decision making | AI Model and chatbot logic |
+| Output | Chatbot interface and text responses |
+| AI Integration | OpenAI API |
+| Development | VS Code |
+| Version Control | Git and GitHub |
 
-**How to run it:** [The exact commands someone would type after cloning, for example `pip install -r requirements.txt` then `python main.py`.]
+
+**How to run it:**
+
+1. Clone the project repository from GitHub.
+2. Install Python on your computer.
+3. Install the required libraries using:
+
+`pip install -r requirements.txt`
+
+4. Configure the API key in the environment file.
+5. Run the main Python file using:
+
+`python main.py`
+
+6. Open the chatbot and enter a student-related question.
+7. The AI chatbot will generate and display an answer.
+
+
 
 ## Constraints Check
 
-- [ ] Runs from a Python script on a local computer
-- [ ] Does not use n8n, Zapier, GitHub Actions or a hosting service
-- [ ] Setup steps will be in the README and `requirements.txt` is included
-- [ ] No API keys are committed (`.env` is in `.gitignore`, `.env.example` is included)
-- [ ] Can be shown working in about five minutes
+- [x] Runs from a Python script on a local computer
+- [x] Does not use n8n, Zapier, GitHub Actions or a hosting service
+- [x] Setup steps will be in the README and requirements.txt is included
+- [x] No API keys are committed (.env is in .gitignore, .env.example is included)
+- [x] Can be shown working in about five minutes
+
+
 
 ## Plan
 
-| Milestone | Goal                                              | Owner    |
-| --------- | ------------------------------------------------- | -------- |
-| 1         | [Smallest version that runs end to end]           | [Name]   |
-| 2         | [Main feature]                                    | [Name]   |
-| 3         | [Second feature or polish]                        | [Name]   |
-| 4         | [README, testing on a fresh clone, demo practice] | Everyone |
+| Milestone | Goal | Owner |
+|---|---|---|
+| 1 | Smallest working chatbot that accepts questions and gives answers | Everyone |
+| 2 | Integrate AI model and student-related question answering | Everyone |
+| 3 | Improve chatbot interface and response quality | Everyone |
+| 4 | README, testing on a fresh clone, and demo practice | Everyone |
 
 ## Risks
 
-| What could go wrong                     | What we will do about it                      |
-| --------------------------------------- | --------------------------------------------- |
-| [e.g. the website changes or blocks us] | [e.g. save sample pages locally to demo from] |
-| [e.g. we run out of time]               | [e.g. we will cut feature X first]            |
+
+## Risks
+
+| What could go wrong | What we will do about it |
+|---|---|
+| AI API may fail or become unavailable | Show an error message and handle API failures |
+| AI may generate incorrect answers | Encourage students to verify important information |
+| We may run out of time | Complete the basic chatbot first and add extra features later |
+| API key may be exposed | Store API keys in .env and add .env to .gitignore |
