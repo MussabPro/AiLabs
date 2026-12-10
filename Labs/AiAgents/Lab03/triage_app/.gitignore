@@ -1,0 +1,8 @@
+.env
+credentials.json
+token.json
+authorized_token.json
+processed_ids.json
+__pycache__/
+*.pyc
+.DS_Store

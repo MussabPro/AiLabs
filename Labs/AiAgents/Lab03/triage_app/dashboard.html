@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Email Triage Agent — Live Control Dashboard</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #131a2e;
+      --surface-2: #1a233d;
+      --border: #263253;
+      --text: #e6ecff;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --info: #38bdf8;
+      --radius: 12px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    .brand p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--muted);
+    }
+    .status-running .dot { background: var(--success); box-shadow: 0 0 8px var(--success); }
+    .status-paused .dot { background: var(--warning); }
+    .status-error .dot { background: var(--danger); }
+    .status-completed .dot { background: var(--info); }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    label.inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: var(--surface-2);
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    select, input[type="number"] {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 0.85rem;
+    }
+
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: #fff;
+      background: var(--accent);
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+    button:hover:not(:disabled) { background: var(--accent-hover); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.secondary { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+    button.secondary:hover:not(:disabled) { background: #232f52; }
+    button.warn { background: var(--warning); color: #111827; }
+    button.danger { background: var(--danger); }
+    button.success { background: var(--success); color: #052e16; }
+
+    main {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 20px 24px 40px;
+      display: grid;
+      gap: 20px;
+    }
+
+    /* Pipeline Visualizer */
+    .pipeline {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .pipeline-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .stages {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    .stage-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: all 0.2s ease;
+    }
+    .stage-box.active {
+      border-color: var(--accent);
+      color: var(--text);
+      background: rgba(99, 102, 241, 0.16);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    .stage-box.done {
+      border-color: rgba(16, 185, 129, 0.5);
+      color: #a7f3d0;
+    }
+
+    /* Metrics */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+    }
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+    .metric-label { font-size: 0.78rem; color: var(--muted); }
+    .metric-value { font-size: 1.6rem; font-weight: 700; margin-top: 4px; }
+
+    /* Content grid */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .panel h2 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .email-list {
+      display: grid;
+      gap: 14px;
+    }
+    .email-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+    }
+    .email-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .email-subject { font-weight: 700; font-size: 0.98rem; }
+    .email-sender { font-size: 0.82rem; color: var(--muted); }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.16);
+      color: var(--text);
+    }
+    .pri-Critical { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
+    .pri-High { background: rgba(245, 158, 11, 0.22); color: #fcd34d; }
+    .pri-Medium { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; }
+    .pri-Low { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+    .status-sent, .status-simulated_sent { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
+    .status-pending_approval { background: rgba(245, 158, 11, 0.22); color: #fcd34d; }
+    .status-rejected, .status-failed { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
+
+    .meta-grid {
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: grid;
+      gap: 4px;
+    }
+    .meta-grid strong { color: var(--text); }
+
+    .reply-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      display: grid;
+      gap: 8px;
+    }
+    .reply-box textarea {
+      width: 100%;
+      min-height: 90px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      resize: vertical;
+    }
+    .reply-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .log-stream {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      max-height: 540px;
+      overflow-y: auto;
+      display: grid;
+      gap: 6px;
+    }
+    .log-line { color: var(--muted); word-break: break-word; }
+    .log-line.warn { color: #fcd34d; }
+    .log-line.error { color: #fca5a5; }
+    .log-line.success { color: #6ee7b7; }
+
+    .empty-state {
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+      padding: 32px 12px;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div>
+        <h1>AI Email Triage Agent</h1>
+        <p>Gmail API + Local Ollama Real-Time Control Center</p>
+      </div>
+      <span id="status-pill" class="status-pill status-idle" aria-live="polite">
+        <span class="dot"></span>
+        <span id="status-text">idle</span>
+      </span>
+    </div>
+
+    <div class="controls">
+      <label class="inline">
+        Mode
+        <select id="mode-select">
+          <option value="demo">Demo Inbox</option>
+          <option value="live">Live Gmail + Ollama</option>
+        </select>
+      </label>
+
+      <label class="inline">
+        Max
+        <input id="max-emails" type="number" min="1" max="25" value="5" style="width: 58px" />
+      </label>
+
+      <label class="inline">
+        <input id="auto-send" type="checkbox" />
+        Auto-Send
+      </label>
+
+      <button id="btn-start">Start</button>
+      <button id="btn-pause" class="warn" disabled>Pause</button>
+      <button id="btn-resume" class="success" disabled>Resume</button>
+      <button id="btn-stop" class="danger" disabled>Stop</button>
+      <button id="btn-reset" class="secondary">Reset</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="pipeline" aria-label="Agent Pipeline Stages">
+      <div class="pipeline-title">Live Agent Execution Pipeline</div>
+      <div class="stages">
+        <div class="stage-box" data-stage="auth">1. Gmail Auth</div>
+        <div class="stage-box" data-stage="fetch">2. Fetch &amp; Parse</div>
+        <div class="stage-box" data-stage="categorize">3. Categorizer Agent</div>
+        <div class="stage-box" data-stage="draft_reply">4. Reply Writer Agent</div>
+        <div class="stage-box" data-stage="send">5. Approval &amp; Send</div>
+      </div>
+    </section>
+
+    <section class="metrics" aria-label="Triage Summary Metrics">
+      <div class="metric-card">
+        <div class="metric-label">Emails Loaded</div>
+        <div class="metric-value" id="m-total">0</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Critical / High Priority</div>
+        <div class="metric-value" id="m-urgent">0</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Pending Approval</div>
+        <div class="metric-value" id="m-pending">0</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Sent / Simulated</div>
+        <div class="metric-value" id="m-sent">0</div>
+      </div>
+    </section>
+
+    <section class="workspace-grid">
+      <div class="panel">
+        <h2>Triaged Emails &amp; Reply Approval Queue</h2>
+        <div id="email-list" class="email-list" aria-live="polite">
+          <div class="empty-state">Click <strong>Start</strong> above to run the AI Email Triage pipeline in real time.</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Real-Time Event Log</h2>
+        <div id="log-stream" class="log-stream" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STAGE_ORDER = ["auth", "fetch", "categorize", "draft_reply", "send", "done"];
+    let currentState = { status: "idle", current_stage: "idle", total_emails: 0, items: {}, logs: [] };
+
+    const el = (tag, className, text) => {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    };
+
+    async function postJson(url, body = {}) {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      return res.json();
+    }
+
+    function updateControls(status) {
+      const running = status === "running";
+      const paused = status === "paused";
+      document.getElementById("btn-start").disabled = running || paused;
+      document.getElementById("btn-pause").disabled = !running;
+      document.getElementById("btn-resume").disabled = !paused;
+      document.getElementById("btn-stop").disabled = !(running || paused);
+
+      const pill = document.getElementById("status-pill");
+      pill.className = `status-pill status-${status}`;
+      document.getElementById("status-text").textContent = status;
+    }
+
+    function updatePipeline(stage) {
+      const idx = STAGE_ORDER.indexOf(stage);
+      document.querySelectorAll(".stage-box").forEach((box) => {
+        const s = box.dataset.stage;
+        const sIdx = STAGE_ORDER.indexOf(s);
+        box.classList.remove("active", "done");
+        if (stage === "done" || (idx > -1 && sIdx < idx)) {
+          box.classList.add("done");
+        } else if (s === stage) {
+          box.classList.add("active");
+        }
+      });
+    }
+
+    function renderLogs(logs) {
+      const box = document.getElementById("log-stream");
+      box.replaceChildren();
+      for (const entry of logs) {
+        const line = el("div", `log-line ${entry.level || "info"}`, `[${entry.ts}] ${entry.message}`);
+        box.appendChild(line);
+      }
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function renderEmails(itemsMap) {
+      const list = document.getElementById("email-list");
+      const items = Object.values(itemsMap || {});
+      if (!items.length) {
+        list.replaceChildren(el("div", "empty-state", "Click Start above to run the AI Email Triage pipeline in real time."));
+        updateMetrics(items);
+        return;
+      }
+
+      list.replaceChildren();
+      for (const record of items) {
+        const em = record.email || {};
+        const cat = record.categorization;
+        const reply = record.reply;
+        const sr = record.send_result;
+
+        const card = el("article", "email-card");
+
+        const head = el("div", "email-head");
+        const titleWrap = el("div");
+        titleWrap.appendChild(el("div", "email-subject", em.subject || "(No Subject)"));
+        titleWrap.appendChild(el("div", "email-sender", `${em.sender || "Unknown"} • ${em.timestamp || ""}`));
+        head.appendChild(titleWrap);
+
+        const badges = el("div", "badges");
+        if (cat) {
+          badges.appendChild(el("span", "badge", cat.category));
+          badges.appendChild(el("span", `badge pri-${cat.priority}`, cat.priority));
+        }
+        if (sr) {
+          badges.appendChild(el("span", `badge status-${sr.status}`, sr.status));
+        }
+        head.appendChild(badges);
+        card.appendChild(head);
+
+        if (cat) {
+          const meta = el("div", "meta-grid");
+          const addMeta = (label, val) => {
+            const row = el("div");
+            row.appendChild(el("strong", "", `${label}: `));
+            row.appendChild(document.createTextNode(val || ""));
+            meta.appendChild(row);
+          };
+          addMeta("Intent", cat.intent);
+          addMeta("Summary", cat.summary);
+          addMeta("Suggested Action", cat.suggested_action);
+          addMeta("Analysis Source", cat.analysis_source);
+          card.appendChild(meta);
+        }
+
+        if (reply && reply.should_reply) {
+          const rbox = el("div", "reply-box");
+          rbox.appendChild(el("div", "email-sender", `Draft Reply To: ${reply.recipient} | Subject: ${reply.subject}`));
+          rbox.appendChild(el("div", "email-sender", `Why: ${reply.explanation}`));
+
+          const textarea = el("textarea");
+          textarea.value = reply.reply_body || "";
+          const isPending = !sr || sr.status === "pending_approval";
+          textarea.disabled = !isPending;
+          rbox.appendChild(textarea);
+
+          if (isPending) {
+            const actions = el("div", "reply-actions");
+            const rejectBtn = el("button", "danger", "Reject");
+            rejectBtn.onclick = () => postJson(`/api/reject/${encodeURIComponent(em.id)}`);
+
+            const approveBtn = el("button", "success", "Approve & Send");
+            approveBtn.onclick = () =>
+              postJson(`/api/approve/${encodeURIComponent(em.id)}`, { reply_body: textarea.value });
+
+            actions.appendChild(rejectBtn);
+            actions.appendChild(approveBtn);
+            rbox.appendChild(actions);
+          }
+          card.appendChild(rbox);
+        }
+
+        list.appendChild(card);
+      }
+
+      updateMetrics(items);
+    }
+
+    function updateMetrics(items) {
+      document.getElementById("m-total").textContent = String(currentState.total_emails || items.length);
+      let urgent = 0;
+      let pending = 0;
+      let sent = 0;
+      for (const r of items) {
+        if (r.categorization && (r.categorization.priority === "Critical" || r.categorization.priority === "High")) urgent++;
+        if (r.send_result && r.send_result.status === "pending_approval") pending++;
+        if (r.send_result && (r.send_result.status === "sent" || r.send_result.status === "simulated_sent")) sent++;
+      }
+      document.getElementById("m-urgent").textContent = String(urgent);
+      document.getElementById("m-pending").textContent = String(pending);
+      document.getElementById("m-sent").textContent = String(sent);
+    }
+
+    function syncAll(snapshot) {
+      currentState = snapshot;
+      updateControls(snapshot.status || "idle");
+      updatePipeline(snapshot.current_stage || "idle");
+      renderEmails(snapshot.items || {});
+      renderLogs(snapshot.logs || []);
+    }
+
+    // Wire up buttons
+    document.getElementById("btn-start").onclick = () =>
+      postJson("/api/start", {
+        mode: document.getElementById("mode-select").value,
+        max_emails: Number(document.getElementById("max-emails").value || 5),
+        auto_send: document.getElementById("auto-send").checked,
+      });
+    document.getElementById("btn-pause").onclick = () => postJson("/api/pause");
+    document.getElementById("btn-resume").onclick = () => postJson("/api/resume");
+    document.getElementById("btn-stop").onclick = () => postJson("/api/stop");
+    document.getElementById("btn-reset").onclick = () => postJson("/api/reset");
+
+    // Subscribe to real-time SSE stream
+    const evtSource = new EventSource("/api/events");
+    evtSource.onmessage = (event) => {
+      const msg = JSON.parse(event.data);
+      if (msg.type === "state_sync") {
+        syncAll(msg.data);
+      } else if (msg.type === "status_change") {
+        currentState.status = msg.data.status;
+        if (msg.data.current_stage) currentState.current_stage = msg.data.current_stage;
+        updateControls(currentState.status);
+        updatePipeline(currentState.current_stage);
+      } else if (msg.type === "stage") {
+        currentState.current_stage = msg.data.stage;
+        updatePipeline(currentState.current_stage);
+      } else if (msg.type === "emails_loaded") {
+        currentState.total_emails = msg.data.count;
+        updateMetrics(Object.values(currentState.items || {}));
+      } else if (msg.type === "item_updated") {
+        currentState.items[msg.data.email_id] = msg.data.item;
+        renderEmails(currentState.items);
+      } else if (msg.type === "log") {
+        currentState.logs.push(msg.data);
+        renderLogs(currentState.logs);
+      }
+    };
+  </script>
+</body>
+</html>

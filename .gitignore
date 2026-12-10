@@ -1,5 +1,10 @@
 .DS_Store
-Tasks/teacher
+teacher
 
 .env
 .venv
+token.json
+authorized_token.json
+credentials.json
+processed_ids.json
+__pycache__/
