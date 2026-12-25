@@ -1,10 +1,29 @@
+# OS and Python metadata
 .DS_Store
-teacher
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
 
+# Private instructor data (must never be pushed to a public repository)
+teacher/
+Teacher/
+presentations/images/*.png
+presentations/images/*.jpg
+presentations/images/*.jpeg
+presentations/images/*.heic
+presentations/images/*.pdf
+tools/marking/output/
+tools/marking/cache/
+data/private/
+
+# Secrets and OAuth credentials
 .env
-.venv
+*.env
+!.env.example
 token.json
 authorized_token.json
 credentials.json
+client_secret*.json
 processed_ids.json
-__pycache__/

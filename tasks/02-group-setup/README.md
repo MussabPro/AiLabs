@@ -1,6 +1,6 @@
 # Task 02: Group Repository and Setup
 
-Complete [Task 01](../Task01_GithubProfile/README.md) first.
+Complete [Task 01](../01-github-profile/README.md) first.
 
 | Part                        | Who                   | Form                                              |
 | --------------------------- | --------------------- | ------------------------------------------------- |
@@ -79,7 +79,7 @@ In the VS Code terminal (inside your `AiLabs` folder), pull any latest changes a
 
 ```bash
 git pull
-bash "Tasks/Task02_GroupSetup/verify.sh" "YOUR-ROLL-NUMBER" "Your Full Name"
+bash "tasks/02-group-setup/verify.sh" "YOUR-ROLL-NUMBER" "Your Full Name"
 ```
 
 **Expected output** (yours will show your own details and versions):

@@ -1,7 +1,7 @@
 # Task 03: Project Proposal
 
 **Who:** every group, and every member of the group.
-**Where:** the repository your group created in [Task 02](../Task02_GroupSetup/README.md).
+**Where:** the repository your group created in [Task 02](../02-group-setup/README.md).
 **Deadline:** Tuesday, 8 December
 
 You will write a short project proposal together, in one file, as a team. The goal is to agree on a project that is big enough to be worth building and small enough to finish, and to practise working in one repository without getting in each other's way.

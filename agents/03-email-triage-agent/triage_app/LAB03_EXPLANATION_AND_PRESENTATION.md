@@ -7,7 +7,7 @@ Lab 03 demonstrates how a simple offline rule-based script evolves into a **modu
 ### Folder Structure
 
 ```text
-Labs/AiAgents/Lab03/
+agents/03-email-triage-agent/
 ├── Orignal.ipynb                                    # Original offline baseline notebook (preserved)
 ├── Lab3_v1_Keyword_Inbox_Triage.ipynb               # Version 1: Offline keyword-rule triage
 ├── Lab3_v2_Ollama_Email_Triage_Agent.ipynb          # Version 2: Local Ollama categorization & reply drafting

@@ -36,4 +36,4 @@ The example below uses made-up details.
 - Your profile link opens in a private window.
 - You have submitted the form.
 
-Next: [Task 02](../task-02-group-setup/README.md)
+Next: [Task 02](../02-group-setup/README.md)
