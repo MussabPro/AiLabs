@@ -9,9 +9,9 @@ node_modules/
 dist/
 .vite/
 
-# Self-contained private teacher workspace (movable into its own private repository)
-teacher/
-Teacher/
+# Self-contained private teacher workspace at repository root
+/teacher/
+/Teacher/
 
 # Secrets and OAuth credentials (never committed; encrypted ciphertext in data/ is safe)
 .env
