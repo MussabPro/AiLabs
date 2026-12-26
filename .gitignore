@@ -1,13 +1,19 @@
-# Python & Jupyter
+# OS, Python, and Node metadata
+.DS_Store
 __pycache__/
 *.py[cod]
-*$py.class
 .venv/
 venv/
-ENV/
 .ipynb_checkpoints/
+node_modules/
+dist/
+.vite/
 
-# Secrets, Environment Variables & OAuth Tokens
+# Self-contained private teacher workspace (movable into its own private repository)
+teacher/
+Teacher/
+
+# Secrets and OAuth credentials (never committed; encrypted ciphertext in data/ is safe)
 .env
 *.env
 !.env.example
@@ -16,14 +22,3 @@ authorized_token.json
 credentials.json
 client_secret*.json
 processed_ids.json
-
-# OS & Editor Metadata
-.DS_Store
-Thumbs.db
-
-# Local Build & Instructor Directories
-node_modules/
-dist/
-.vite/
-teacher/
-Teacher/

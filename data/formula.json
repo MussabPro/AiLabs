@@ -1,0 +1,41 @@
+{
+  "totalWeight": 10.0,
+  "roundingStep": 0.25,
+  "components": [
+    {
+      "key": "task_01",
+      "code": "T01",
+      "name": "Task 01: GitHub profile",
+      "max": 2.0,
+      "weight": 1.0
+    },
+    {
+      "key": "task_02a",
+      "code": "T02A",
+      "name": "Task 02A: Group & repository",
+      "max": 5.0,
+      "weight": 2.0
+    },
+    {
+      "key": "task_02b",
+      "code": "T02B",
+      "name": "Task 02B: Setup & branch",
+      "max": 4.0,
+      "weight": 2.0
+    },
+    {
+      "key": "task_03",
+      "code": "T03",
+      "name": "Task 03: Project proposal",
+      "max": 2.0,
+      "weight": 2.0
+    },
+    {
+      "key": "presentation",
+      "code": "P",
+      "name": "Presentation & demonstration",
+      "max": 15.0,
+      "weight": 3.0
+    }
+  ]
+}

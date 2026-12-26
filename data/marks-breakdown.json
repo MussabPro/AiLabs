@@ -1,0 +1,237 @@
+{
+  "semester": "Fall 2026",
+  "sections": [
+    "C",
+    "D"
+  ],
+  "timezone": "PKT (UTC+05:00)",
+  "totalRawMarks": 28.0,
+  "totalWeight": 10.0,
+  "roundingStep": 0.25,
+  "policies": [
+    "Sections C and D are evaluated, stored, and reported separately using identical component weights.",
+    "Every coursework check in Tasks 01, 02A, 02B, and 03 is binary (Pass = 1, Fail = 0).",
+    "Group assessments (Task 02A, Task 03, and Presentation) assign the group score equally to every registered member.",
+    "Final weighted marks out of 10 are rounded to the nearest 0.25 step (.00, .25, .50, .75) with no uniform grace adjustment."
+  ],
+  "components": [
+    {
+      "code": "T01",
+      "name": "Task 01: GitHub profile",
+      "scope": "Individual",
+      "max": 2.0,
+      "weight": 1.0,
+      "deadline": "28 November 2026, 23:59 PKT",
+      "latePolicy": "0 marks after deadline",
+      "specPath": "tasks/01-github-profile/README.md"
+    },
+    {
+      "code": "T02A",
+      "name": "Task 02A: Group & repository",
+      "scope": "Group",
+      "max": 5.0,
+      "weight": 2.0,
+      "deadline": "3 December 2026, 23:59 PKT",
+      "latePolicy": "50% of marks scored",
+      "specPath": "tasks/02-group-setup/README.md"
+    },
+    {
+      "code": "T02B",
+      "name": "Task 02B: Setup & branch",
+      "scope": "Individual",
+      "max": 4.0,
+      "weight": 2.0,
+      "deadline": "3 December 2026, 23:59 PKT",
+      "latePolicy": "50% of marks scored (0 on plagiarism)",
+      "specPath": "tasks/02-group-setup/README.md"
+    },
+    {
+      "code": "T03",
+      "name": "Task 03: Project proposal",
+      "scope": "Group",
+      "max": 2.0,
+      "weight": 2.0,
+      "deadline": "13 December 2026, 23:59 PKT",
+      "latePolicy": "50% of marks scored",
+      "specPath": "tasks/03-proposal/README.md"
+    },
+    {
+      "code": "P",
+      "name": "Presentation & demonstration",
+      "scope": "Group",
+      "max": 15.0,
+      "weight": 3.0,
+      "deadline": "Evaluated live in lab",
+      "latePolicy": "Conducted live",
+      "specPath": "data/marks-breakdown.pdf"
+    }
+  ],
+  "tasks": [
+    {
+      "code": "T01",
+      "title": "Task 01 \u2014 GitHub Account & Profile",
+      "scope": "Individual",
+      "max": 2.0,
+      "weight": 1.0,
+      "deadline": "28 November 2026, 23:59 PKT",
+      "latePolicy": "0 marks after deadline",
+      "specPath": "tasks/01-github-profile/README.md",
+      "checks": [
+        {
+          "id": "T01_GITHUB_URL",
+          "label": "Valid GitHub account URL",
+          "marks": 1,
+          "detail": "Must be an individual GitHub profile URL (https://github.com/<username>), not a repository link or extra text."
+        },
+        {
+          "id": "T01_ROLL_FORMAT",
+          "label": "Roll number in correct format",
+          "marks": 1,
+          "detail": "Must match the 8-digit prefix and 3-digit suffix format (DDDDDDDD-DDD, e.g. 24014119-131)."
+        }
+      ]
+    },
+    {
+      "code": "T02A",
+      "title": "Task 02A \u2014 Group Registration & Repository",
+      "scope": "Group",
+      "max": 5.0,
+      "weight": 2.0,
+      "deadline": "3 December 2026, 23:59 PKT",
+      "latePolicy": "50% of marks scored",
+      "specPath": "tasks/02-group-setup/README.md",
+      "checks": [
+        {
+          "id": "T02A_MEMBERS",
+          "label": "Group members entered correctly",
+          "marks": 1,
+          "detail": "All listed member roll numbers are valid, distinct, and registered."
+        },
+        {
+          "id": "T02A_LEADER",
+          "label": "Group leader entered correctly",
+          "marks": 1,
+          "detail": "Group leader roll number is valid and included among the group members."
+        },
+        {
+          "id": "T02A_REPO_NAME",
+          "label": "Repository name matches required format and capitalisation",
+          "marks": 1,
+          "detail": "Repository name matches AI-F26-Project-<codes> with exact capitalisation."
+        },
+        {
+          "id": "T02A_ROLL_ORDER",
+          "label": "Last three digits of members' roll numbers in ascending order",
+          "marks": 1,
+          "detail": "Three-digit roll number suffixes in the repository name appear in strictly ascending order."
+        },
+        {
+          "id": "T02A_REPO_LINK",
+          "label": "Submitted link is a GitHub repository URL",
+          "marks": 1,
+          "detail": "Submitted URL resolves to a GitHub repository (not a user profile)."
+        }
+      ]
+    },
+    {
+      "code": "T02B",
+      "title": "Task 02B \u2014 Environment Setup & Git Branch",
+      "scope": "Individual",
+      "max": 4.0,
+      "weight": 2.0,
+      "deadline": "3 December 2026, 23:59 PKT",
+      "latePolicy": "50% of marks scored (0 on plagiarism)",
+      "specPath": "tasks/02-group-setup/README.md",
+      "checks": [
+        {
+          "id": "T02B_SCREENSHOT",
+          "label": "Screenshot submitted",
+          "marks": 1,
+          "detail": "Setup check screenshot (verify.sh output) submitted through the Task 02B form."
+        },
+        {
+          "id": "T02B_NO_PLAGIARISM",
+          "label": "No plagiarism detected by hash, pixel, or OCR check",
+          "marks": 1,
+          "detail": "Verified across sections via file hash, decoded pixel data, and OCR identity matching; plagiarism scores 0 for Task 02B."
+        },
+        {
+          "id": "T02B_BRANCH_CHECKBOX",
+          "label": "Branch confirmation checkbox ticked",
+          "marks": 1,
+          "detail": "Branch creation confirmation ticked on the submission form."
+        },
+        {
+          "id": "T02B_BRANCH_EXISTS",
+          "label": "Branch exists on group repository and follows firstname-code order",
+          "marks": 1,
+          "detail": "Remote branch following <name>-<3-digit-code> exists on the group GitHub repository."
+        }
+      ]
+    },
+    {
+      "code": "T03",
+      "title": "Task 03 \u2014 Project Proposal Submission",
+      "scope": "Group",
+      "max": 2.0,
+      "weight": 2.0,
+      "deadline": "13 December 2026, 23:59 PKT",
+      "latePolicy": "50% of marks scored (latest on-time email, or earliest late email)",
+      "specPath": "tasks/03-proposal/README.md",
+      "checks": [
+        {
+          "id": "T03_EMAIL_SUBJECT",
+          "label": "Email subject follows required Task 03 format",
+          "marks": 1,
+          "detail": "Email sent to course inbox (label BS-CS-AI) with subject 'AI Lab Task 03 Proposal - <Repository Name>'."
+        },
+        {
+          "id": "T03_REPO_LINK",
+          "label": "Email includes valid group repository URL",
+          "marks": 1,
+          "detail": "Proposal email includes the registered group repository URL containing PROPOSAL.md on main."
+        }
+      ]
+    }
+  ],
+  "presentation": {
+    "code": "P",
+    "title": "Presentation & Demonstration",
+    "scope": "Group",
+    "max": 15.0,
+    "weight": 3.0,
+    "pdfPath": "data/marks-breakdown.pdf",
+    "sections": [
+      {
+        "name": "Presentation",
+        "marks": 5,
+        "summary": "Problem statement, perceive-decide-act loop, PROPOSAL.md flowchart on main, original agent, commits from all members"
+      },
+      {
+        "name": "Demo",
+        "marks": 5,
+        "summary": "Starts from README command, completes end-to-end task, accurate output, handles empty and invalid input without crashing"
+      },
+      {
+        "name": "Secrets",
+        "marks": 2,
+        "summary": ".env present, no hardcoded keys, .gitignore excludes .env, zero secrets or personal data in Git history or browser storage"
+      },
+      {
+        "name": "requirements.txt",
+        "marks": 1,
+        "summary": "requirements.txt exists and installs without errors"
+      },
+      {
+        "name": "README",
+        "marks": 1,
+        "summary": "Software runs by following only the repository README"
+      },
+      {
+        "name": "Understanding",
+        "marks": 1,
+        "summary": "Four individual viva questions (0.25 each) distributed across group members"
+      }
+    ]
+  }
+}

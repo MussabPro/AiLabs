@@ -1,282 +1,53 @@
-# Artificial Intelligence Laboratory
+# AI Lab
 
-![University of Gujrat](https://img.shields.io/badge/University_of_Gujrat-Computer_Science-111111?style=flat-square)
-![Program](https://img.shields.io/badge/BS_CS-5th_Semester_%C2%B7_2024_Batch-27272a?style=flat-square)
-![Python](https://img.shields.io/badge/Python-3.10+-111111?style=flat-square&logo=python&logoColor=white)
-![Jupyter](https://img.shields.io/badge/Jupyter-Notebooks-27272a?style=flat-square&logo=jupyter&logoColor=white)
-![GitHub](https://img.shields.io/badge/Git_%26_GitHub-Workflow-111111?style=flat-square&logo=github&logoColor=white)
+Course workspace, study material, and static web application for **AI Lab** (BS Computer Science, University of Gujrat — Sections C and D).
 
-Official course repository for the **Artificial Intelligence Laboratory** offered to **5th Semester BS Computer Science students (2024 Batch)** at the **Department of Computer Science, University of Gujrat**.
-
-This repository takes students from foundational scientific computing in Python (**NumPy**, **Pandas**, **Matplotlib**) and collaborative **Git & GitHub** engineering workflows through classical AI search algorithms (**BFS**, **DFS**) and progressive **Autonomous AI Agents** powered by local LLMs, cloud APIs, and real-world tool integrations.
-
----
-
-## Technology & Library Stack
-
-![NumPy](https://img.shields.io/badge/NumPy-Arrays_%26_Vectorization-18181b?style=flat-square&logo=numpy&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-DataFrames_%26_Cleaning-18181b?style=flat-square&logo=pandas&logoColor=white)
-![Matplotlib](https://img.shields.io/badge/Matplotlib-Scientific_Plotting-18181b?style=flat-square&logo=python&logoColor=white)
-![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-ML_Utilities-18181b?style=flat-square&logo=scikitlearn&logoColor=white)
-![Git](https://img.shields.io/badge/Git-Version_Control-18181b?style=flat-square&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-Collaboration_%26_PRs-18181b?style=flat-square&logo=github&logoColor=white)
-![Ollama](https://img.shields.io/badge/Ollama-Local_LLMs-18181b?style=flat-square&logo=ollama&logoColor=white)
-![OpenRouter](https://img.shields.io/badge/OpenRouter-Cloud_LLM_API-18181b?style=flat-square&logo=openai&logoColor=white)
-![Gmail API](https://img.shields.io/badge/Gmail_API-OAuth_%26_SMTP-18181b?style=flat-square&logo=gmail&logoColor=white)
-![Flask](https://img.shields.io/badge/Flask-Agent_Dashboard-18181b?style=flat-square&logo=flask&logoColor=white)
-
----
-
-## Repository Map
-
-| Directory | Contents | Primary Formats |
-| :--- | :--- | :--- |
-| ![Handbooks](https://img.shields.io/badge/handbooks%2F-18181b?style=flat-square&logo=readthedocs&logoColor=white) | Beginner and complete AI Laboratory reference handbooks | `.pdf` |
-| ![Slides](https://img.shields.io/badge/slides%2F-18181b?style=flat-square&logo=googleslides&logoColor=white) | Lecture decks on AI agent architecture, SMTP automation, and inbox triage | `.pptx` |
-| ![Labs](https://img.shields.io/badge/labs%2F-18181b?style=flat-square&logo=jupyter&logoColor=white) | Supporting modules (**NumPy**, **Pandas**, **Matplotlib**), study datasets, and Core Labs 01–04 | `.ipynb`, `.py`, `.csv`, `.json`, `.xlsx` |
-| ![Agents](https://img.shields.io/badge/agents%2F-18181b?style=flat-square&logo=python&logoColor=white) | Progressive AI agent labs (01–08) and the modular Flask + Gmail Triage application | `.ipynb`, `.py`, `.env.example` |
-| ![Tasks](https://img.shields.io/badge/tasks%2F-18181b?style=flat-square&logo=githubactions&logoColor=white) | Semester project setup tasks, `verify.sh` diagnostic script, and `PROPOSAL.md` templates | `.md`, `.sh`, `.png` |
+## Repository Structure
 
 ```text
-AiLabs/
-├── handbooks/
-│   ├── 01-ai-lab-handbook-beginners.pdf
-│   └── 02-ai-lab-handbook.pdf
-├── slides/
-│   ├── 01-ai-agent-01.pptx
-│   ├── 02-building-the-email-agent-02.pptx
-│   ├── 03-automated-email-sender-agent-03.pptx
-│   └── 04-building-the-email-triage-agent.pptx
-├── labs/
-│   ├── 00-supporting-material/
-│   │   ├── 01-numpy/                  # Arrays, dtypes, indexing, slicing, broadcasting, speed tests
-│   │   ├── 02-pandas/                 # DataFrames, CSV/JSON/Excel datasets, cleaning, grouping, pivot
-│   │   └── 03-matplotlib/             # Line/bar plots, histograms, figure styling, assignments
-│   ├── 01-data-handling/              # Exploratory data handling & histogram generation
-│   ├── 02-lab-02/                     # Core Python & AI data structures lab
-│   ├── 03-search-bfs-dfs/             # Uninformed graph search (Breadth-First & Depth-First Search)
-│   └── 04-lab-04/                     # Applied AI problem-solving notebook
-├── agents/
-│   ├── 01-prompt-and-llm-agent/       # Templates, local Ollama LLM, and OpenRouter API
-│   ├── 02-email-sender-agent/         # Automated plain-text and HTML Gmail SMTP agents
-│   ├── 03-email-triage-agent/         # Inbox classification, reply drafting, and modular triage_app/
-│   ├── 04-support-chatbot-with-memory.ipynb
-│   ├── 05-tool-using-agent.ipynb
-│   ├── 06-daily-planner-agent.ipynb
-│   ├── 07-meeting-summarizer-agent.ipynb
-│   └── 08-multi-agent-workflow.ipynb
-├── tasks/
-│   ├── 01-github-profile/             # Individual GitHub account & portfolio setup
-│   ├── 02-group-setup/                # Group repository, verify.sh check, and student branches
-│   └── 03-proposal/                   # Collaborative PROPOSAL.md, Mermaid flowchart, and PR workflow
-├── .env.example                       # Template for API keys and local LLM configuration
-├── .gitignore                         # Protects .env files, tokens, and virtual environments
-└── requirements.txt                   # Complete Python dependencies for all labs and agents
+src/            Application source code (Vite + React + TypeScript UI and Python build scripts)
+data/           Public build artifacts (catalog.json, formula.json, converted slide PDFs, encrypted bundles)
+docs/           Architecture notes, marking scheme, and visual design review
+Makefile        Standard commands: setup, mark, studio, build, deploy, test
+
+handbooks/      Course handbooks (PDF)
+slides/         Lecture slide decks (PPTX, converted to visual slide PDFs at build time)
+labs/           Supporting material (NumPy, Pandas, Matplotlib) and core labs 01–04
+agents/         Progressive AI agent labs 01–08 and modular email triage application
+tasks/          Student task specifications, proposal templates, and verify.sh
+
+teacher/        Self-contained private marking & Workflow Studio project (git-ignored)
 ```
 
----
-
-## Quick Start & Environment Setup
-
-![Terminal](https://img.shields.io/badge/Setup-Local_Environment-111111?style=flat-square&logo=gnubash&logoColor=white)
-
-### 1. Prerequisites
-
-| Tool | Minimum Version | Purpose |
-| :--- | :--- | :--- |
-| ![Python](https://img.shields.io/badge/Python-18181b?style=flat-square&logo=python&logoColor=white) | `3.10+` | Running notebooks, scientific libraries, and AI agents |
-| ![Git](https://img.shields.io/badge/Git-18181b?style=flat-square&logo=git&logoColor=white) | `2.35+` | Cloning the course repository, branching, and pull requests |
-| ![VS Code](https://img.shields.io/badge/VS_Code-18181b?style=flat-square&logo=visualstudiocode&logoColor=white) | Latest | Integrated terminal, Python & Jupyter extensions, Markdown preview |
-| ![Ollama](https://img.shields.io/badge/Ollama-18181b?style=flat-square&logo=ollama&logoColor=white) | Optional | Running local open-weight LLMs (`llama3.2`) offline on your machine |
-
-### 2. Clone & Install Dependencies
+## Commands
 
 ```bash
-# 1. Clone the repository
-git clone https://github.com/MussabPro/AiLabs.git
-cd AiLabs
-
-# 2. Create and activate a virtual environment
-python3 -m venv .venv
-source .venv/bin/activate          # macOS / Linux
-# .venv\Scripts\activate           # Windows (Command Prompt / PowerShell)
-# source .venv/Scripts/activate    # Windows (Git Bash)
-
-# 3. Install all required Python libraries
-pip install --upgrade pip
-pip install -r requirements.txt
-
-# 4. Copy the environment template before running API-backed agents
-cp .env.example .env
-
-# 5. Launch Jupyter Notebook
-jupyter notebook
+make setup      # Install Python and Node.js dependencies
+make mark       # Run the marking pipeline inside teacher/ (Sections C and D separately)
+make studio     # Start the local Workflow Studio runner on http://127.0.0.1:5055
+make build      # Build slide PDFs, encrypted records, and the static production bundle (dist/)
+make test       # Compile Python scripts, verify teacher outputs, and type-check TypeScript
 ```
 
-> **Staying Updated:** Before starting any new lab session or coursework task, pull the latest material from the repository:
-> ```bash
-> git pull
-> ```
-
----
-
-## Part 1 — Python Scientific Stack & Study Datasets
-
-Before building AI search algorithms and autonomous agents, work through `labs/00-supporting-material/` in order. All practice datasets (`.csv`, `.json`, `.xlsx`) are included directly inside the lab folders.
-
-### 1.1 NumPy — Numerical Computing (`labs/00-supporting-material/01-numpy/`)
-
-![NumPy](https://img.shields.io/badge/Library-NumPy-111111?style=flat-square&logo=numpy&logoColor=white)
-
-NumPy provides fast, memory-efficient multi-dimensional arrays (`ndarray`) and vectorized mathematical operations that underpin machine learning and data pipelines.
-
-| Order | File | Concepts Covered |
-| :---: | :--- | :--- |
-| 1 | [`numpy_arrays.ipynb`](labs/00-supporting-material/01-numpy/numpy_arrays.ipynb) | Creating `1D`/`2D` arrays, shape inspection, `zeros`, `ones`, `arange`, `linspace` |
-| 2 | [`NumpyDataTypes.ipynb`](labs/00-supporting-material/01-numpy/NumpyDataTypes.ipynb) | Numeric dtypes (`int32`, `float64`, `bool`), type casting, memory footprint |
-| 3 | [`indexingANdSclicing.ipynb`](labs/00-supporting-material/01-numpy/indexingANdSclicing.ipynb) | Zero-based indexing, subarray slicing views, boolean masks (with `Array splicing.png`) |
-| 4 | [`multidymantional.ipynb`](labs/00-supporting-material/01-numpy/multidymantional.ipynb) | Axes, reshaping, matrix transposition, multi-axis reductions (`sum`, `mean`, `max`) |
-| 5 | [`Broadcasting.ipynb`](labs/00-supporting-material/01-numpy/Broadcasting.ipynb) | Arithmetic across arrays of compatible shapes without explicit Python loops |
-| 6 | [`speedtest.ipynb`](labs/00-supporting-material/01-numpy/speedtest.ipynb) | Benchmarking vectorized NumPy operations against pure Python `for` loops |
-
-### 1.2 Pandas — Tabular Data & Datasets (`labs/00-supporting-material/02-pandas/`)
-
-![Pandas](https://img.shields.io/badge/Library-Pandas-111111?style=flat-square&logo=pandas&logoColor=white)
-
-Pandas introduces `Series` and `DataFrame` structures for loading, cleaning, filtering, aggregating, and reshaping real-world structured data.
-
-- **Included Study Datasets:** [`data.csv`](labs/00-supporting-material/02-pandas/data.csv), [`data_1.csv`](labs/00-supporting-material/02-pandas/data_1.csv), [`data_cleaning_sample.csv`](labs/00-supporting-material/02-pandas/data_cleaning_sample.csv), [`data_updated.csv`](labs/00-supporting-material/02-pandas/data_updated.csv), [`data.json`](labs/00-supporting-material/02-pandas/data.json), [`data.xlsx`](labs/00-supporting-material/02-pandas/data.xlsx), and [`Fast-EntryTest.questions.json`](labs/00-supporting-material/02-pandas/Fast-EntryTest.questions.json).
-
-| Order | Notebook | Concepts Covered |
-| :---: | :--- | :--- |
-| 1 | [`Getting Started.ipynb`](labs/00-supporting-material/02-pandas/Getting%20Started.ipynb) & [`dataframe.ipynb`](labs/00-supporting-material/02-pandas/dataframe.ipynb) | Constructing `Series` and `DataFrame` objects, index labels, `head()`, `info()`, `describe()` |
-| 2 | [`Working-with-CSVs.ipynb`](labs/00-supporting-material/02-pandas/Working-with-CSVs.ipynb) | `read_csv`, `read_json`, `read_excel`, delimiters, encoding, exporting cleaned tables |
-| 3 | [`Data-Selection-Filtering.ipynb`](labs/00-supporting-material/02-pandas/Data-Selection-Filtering.ipynb) | `.loc[]`, `.iloc[]`, compound boolean filtering, `.isin()`, query expressions |
-| 4 | [`Data-Cleaning-and-preprocessing.ipynb`](labs/00-supporting-material/02-pandas/Data-Cleaning-and-preprocessing.ipynb) | Handling missing values (`isna`, `fillna`, `dropna`), deduplication, string & type normalization |
-| 5 | [`Data-Transformation.ipynb`](labs/00-supporting-material/02-pandas/Data-Transformation.ipynb) | Derived columns, `.apply()`, `.map()`, sorting, ranking, and value replacement |
-| 6 | [`Aggregation-and-Grouping.ipynb`](labs/00-supporting-material/02-pandas/Aggregation-and-Grouping.ipynb) | Split-apply-combine with `groupby()`, `.agg()`, summary statistics |
-| 7 | [`MergingandJoining.ipynb`](labs/00-supporting-material/02-pandas/MergingandJoining.ipynb) & [`Melt-and-Pivot.ipynb`](labs/00-supporting-material/02-pandas/Melt-and-Pivot.ipynb) | Relational joins (`merge`, `concat`) and wide/long reshaping (`melt`, `pivot_table`) |
-
-### 1.3 Matplotlib — Visualization (`labs/00-supporting-material/03-matplotlib/`)
-
-![Matplotlib](https://img.shields.io/badge/Library-Matplotlib-111111?style=flat-square&logo=python&logoColor=white)
-
-Matplotlib turns numerical arrays and DataFrames into clear diagnostic charts, histograms, and comparative plots.
-
-| File | Concepts Covered |
-| :--- | :--- |
-| [`IntroductiontoMatplotlib.ipynb`](labs/00-supporting-material/03-matplotlib/IntroductiontoMatplotlib.ipynb) | Figures, axes, line plots, titles, axis labels, legends, gridlines, saving PNG figures |
-| [`BarPlot.ipynb`](labs/00-supporting-material/03-matplotlib/BarPlot.ipynb) | Categorical comparisons, grouped bar charts, annotations |
-| [`plot.py`](labs/00-supporting-material/03-matplotlib/plot.py) & [`Assignment1.py`](labs/00-supporting-material/03-matplotlib/Assignment1.py) | Standalone Python plotting scripts runnable directly from the terminal |
-
----
-
-## Part 2 — Core AI Labs (`labs/01` – `labs/04`)
-
-![Handbooks](https://img.shields.io/badge/Reference-handbooks%2F-111111?style=flat-square&logo=readthedocs&logoColor=white)
-
-Read [`handbooks/01-ai-lab-handbook-beginners.pdf`](handbooks/01-ai-lab-handbook-beginners.pdf) and [`handbooks/02-ai-lab-handbook.pdf`](handbooks/02-ai-lab-handbook.pdf) alongside these core laboratory sessions:
-
-| Lab | Path | Focus |
-| :--- | :--- | :--- |
-| **Lab 01** | [`labs/01-data-handling/datahandling.ipynb`](labs/01-data-handling/datahandling.ipynb) | End-to-end dataset inspection, feature distributions, and histogram plotting (`lab1_histogram.png`) |
-| **Lab 02** | [`labs/02-lab-02/Lab02.ipynb`](labs/02-lab-02/Lab02.ipynb) | Python structures, state representations, and algorithmic building blocks for AI |
-| **Lab 03** | [`labs/03-search-bfs-dfs/Lab03.ipynb`](labs/03-search-bfs-dfs/Lab03.ipynb) | Graph traversal, **Breadth-First Search (BFS)** queue mechanics, **Depth-First Search (DFS)** stack recursion, and [`TaskDetails.md`](labs/03-search-bfs-dfs/LabTask/TaskDetails.md) |
-| **Lab 04** | [`labs/04-lab-04/Code.ipynb`](labs/04-lab-04/Code.ipynb) | Heuristic problem solving and structured AI workflows |
-
----
-
-## Part 3 — Autonomous AI Agents (`agents/01` – `agents/08`)
-
-![AI Agents](https://img.shields.io/badge/Architecture-Perceive_%E2%86%92_Decide_%E2%86%92_Act-111111?style=flat-square&logo=python&logoColor=white)
-
-Every AI agent studied in the second half of the semester follows the **Perceive -> Decide -> Act** loop introduced in [`slides/01-ai-agent-01.pptx`](slides/01-ai-agent-01.pptx). Each agent directory with external dependencies provides its own `requirements.txt` and `.env.example`.
-
-| Module | Path | Configuration | Capabilities |
-| :--- | :--- | :--- | :--- |
-| **Agent 01** | [`agents/01-prompt-and-llm-agent/`](agents/01-prompt-and-llm-agent/) | [`.env.example`](agents/01-prompt-and-llm-agent/.env.example) · [`requirements.txt`](agents/01-prompt-and-llm-agent/requirements.txt) | `v1` deterministic prompt templates, `v2` local Ollama inference, `v3` cloud OpenRouter API |
-| **Agent 02** | [`agents/02-email-sender-agent/`](agents/02-email-sender-agent/) | [`.env.example`](agents/02-email-sender-agent/.env.example) · [`requirements.txt`](agents/02-email-sender-agent/requirements.txt) | Automated email drafting, Gmail SMTP authentication with App Passwords, and HTML email formatting |
-| **Agent 03** | [`agents/03-email-triage-agent/`](agents/03-email-triage-agent/) | [`triage_app/.env.example`](agents/03-email-triage-agent/triage_app/.env.example) · [`triage_app/requirements.txt`](agents/03-email-triage-agent/triage_app/requirements.txt) | Keyword triage (`v1`), LLM categorization (`v2`), Gmail OAuth API (`v3`), and full Flask approval dashboard (`triage_app/`) |
-| **Agent 04** | [`agents/04-support-chatbot-with-memory.ipynb`](agents/04-support-chatbot-with-memory.ipynb) | Root `.env` | Multi-turn conversational memory and context window management |
-| **Agent 05** | [`agents/05-tool-using-agent.ipynb`](agents/05-tool-using-agent.ipynb) | Root `.env` | Structured tool selection, function execution, and observation feedback |
-| **Agent 06** | [`agents/06-daily-planner-agent.ipynb`](agents/06-daily-planner-agent.ipynb) | Root `.env` | Constraint-aware schedule synthesis and task prioritization |
-| **Agent 07** | [`agents/07-meeting-summarizer-agent.ipynb`](agents/07-meeting-summarizer-agent.ipynb) | Root `.env` | Transcript ingestion, action-item extraction, and structured Markdown digests |
-| **Agent 08** | [`agents/08-multi-agent-workflow.ipynb`](agents/08-multi-agent-workflow.ipynb) | Root `.env` | Role-specialized multi-agent coordination and handoff pipelines |
-
-### Running the Modular Email Triage Application (`agents/03-email-triage-agent/triage_app/`)
+For local interactive development of the web interface:
 
 ```bash
-cd agents/03-email-triage-agent/triage_app
-pip install -r requirements.txt
-cp .env.example .env
-
-# Run CLI inbox triage (dry-run preview with human approval)
-python3 main.py --dry-run
-
-# Or launch the local Flask review dashboard
-python3 web_server.py
+npm run dev
 ```
 
----
+## Web Interface Areas
 
-## Part 4 — Git & GitHub Workflow for Students
+1. **Course:** Non-scrolling VS Code-style workspace with a resizable, collapsible file explorer (drawer on phones) and an integrated viewer for PDFs (page navigation and zoom), converted PPTX slide decks, Jupyter notebooks (code, Markdown, and saved outputs), Python/shell code (line numbers and monochrome syntax highlighting), CSV tables, Markdown, and images.
+2. **Marks Breakdown:** Complete grading rubric, KaTeX weighting formula, deadlines, late policies, binary check definitions for Tasks 01–03 sourced from the repository configuration, and the attached 15-mark presentation evaluation PDF (`data/marks-breakdown.pdf`) rendered inline with download support.
+3. **My Result:** Student lookup unlocked with roll number and group repository URL, decrypted locally in the browser using PBKDF2-SHA256 and AES-256-GCM.
+4. **Teacher:** Password-protected dashboard showing Section C and Section D separately (overview metrics and charts, searchable/sortable records table with sticky header and first column, full student drill-down report, CSV exports, and an n8n-style Workflow Studio canvas backed by `make studio`).
 
-![Git](https://img.shields.io/badge/Git-Commands-111111?style=flat-square&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-Repository_Rules-27272a?style=flat-square&logo=github&logoColor=white)
+## Branches & Vercel Deployment
 
-Throughout the semester, every student and project group uses real software-engineering practices on GitHub.
+- **`main` branch:** Student course repository containing handbooks, slides, NumPy/Pandas/Matplotlib notebooks and datasets, core AI labs, progressive AI agents, coursework tasks, `requirements.txt`, and `.env.example`.
+- **`web` branch (this branch):** Full web application ready to deploy directly on **Vercel** (`vercel.json` preconfigured: `npm ci` -> `npm run build` -> `dist/`). Pre-encrypted `AES-256-GCM` + `PBKDF2-SHA256` payloads in `data/students/*.json` and `data/teacher.enc.json` contain zero plaintext identifiers and decrypt strictly in the browser.
 
-### 1. Essential Git Commands
+## Security
 
-```bash
-# Configure your Git identity once (use the email linked to your GitHub account)
-git config --global user.name "Your Full Name"
-git config --global user.email "your-email@example.com"
-
-# Clone your group repository and create your personal branch (firstname-last3digits)
-git clone https://github.com/<owner>/AI-F26-Project-<codes>.git
-cd AI-F26-Project-<codes>
-git switch -c firstname-131
-
-# Always pull the latest changes from main before editing
-git pull origin main
-
-# Stage, commit with a standard prefix, and push your branch
-git add PROPOSAL.md
-git commit -m "add: initial project proposal structure"
-git push -u origin firstname-131
-```
-
-### 2. Commit Message Prefixes & Secret Hygiene
-
-| Prefix | When to Use | Example |
-| :--- | :--- | :--- |
-| `add:` | Creating a new file, module, or feature | `add: member profile for 24014119-131` |
-| `update:` | Extending or revising existing code or documentation | `update: agent architecture flowchart` |
-| `fix:` | Repairing a bug, typo, or merge conflict | `fix: handle empty API response gracefully` |
-
-- **Never commit secrets:** Keep API keys and passwords exclusively inside `.env`, ensure `.gitignore` lists `.env` and `token.json`, and commit `.env.example` with blank placeholders so teammates know which variables to set.
-- **Pull Request workflow:** Push work to your `firstname-code` branch, open a Pull Request into `main` on GitHub, merge using **Create a merge commit**, and keep your branch intact.
-
----
-
-## Part 5 — Semester Project Tasks (`tasks/`)
-
-![Tasks](https://img.shields.io/badge/Coursework-Tasks_01_%E2%80%93_03-111111?style=flat-square&logo=githubactions&logoColor=white)
-
-Complete the project milestones in [`tasks/README.md`](tasks/README.md) in sequence:
-
-| Task | Scope | Specification | Deliverable |
-| :--- | :--- | :--- | :--- |
-| **Task 01** | Individual | [`tasks/01-github-profile/README.md`](tasks/01-github-profile/README.md) | Valid GitHub profile URL and formatted roll number |
-| **Task 02A** | Group | [`tasks/02-group-setup/README.md`](tasks/02-group-setup/README.md) | Public group repository named `AI-F26-Project-<ascending-codes>` with all collaborators |
-| **Task 02B** | Individual | [`tasks/02-group-setup/README.md`](tasks/02-group-setup/README.md) | Local tool installation, `verify.sh` terminal check, and `firstname-code` branch on GitHub |
-| **Task 03** | Group | [`tasks/03-proposal/README.md`](tasks/03-proposal/README.md) | Collaborative `PROPOSAL.md` with a Mermaid agent flowchart merged into `main` via PRs |
-
-### Verify Your Local Machine Setup (`verify.sh`)
-
-Run the automated setup check from the root of `AiLabs` to verify Git, Python 3, Visual Studio Code, and your Git identity:
-
-```bash
-bash "tasks/02-group-setup/verify.sh" "YOUR-ROLL-NUMBER" "Your Full Name"
-```
+- Student data, spreadsheets, screenshots, cached emails, and credentials live exclusively inside `teacher/` (git-ignored) and can be moved unchanged into a separate private repository.
+- No plaintext student record or password is ever written to the built site (`dist/`).

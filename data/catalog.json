@@ -1,0 +1,794 @@
+[
+  {
+    "type": "dir",
+    "name": "handbooks",
+    "path": "handbooks",
+    "children": [
+      {
+        "type": "file",
+        "name": "01-ai-lab-handbook-beginners.pdf",
+        "path": "handbooks/01-ai-lab-handbook-beginners.pdf",
+        "ext": ".pdf",
+        "size": 1477096
+      },
+      {
+        "type": "file",
+        "name": "02-ai-lab-handbook.pdf",
+        "path": "handbooks/02-ai-lab-handbook.pdf",
+        "ext": ".pdf",
+        "size": 402772
+      }
+    ]
+  },
+  {
+    "type": "dir",
+    "name": "slides",
+    "path": "slides",
+    "children": [
+      {
+        "type": "file",
+        "name": "01-ai-agent-01.pptx",
+        "path": "slides/01-ai-agent-01.pptx",
+        "ext": ".pptx",
+        "size": 2001825,
+        "pdfPath": "data/slides/01-ai-agent-01.pdf",
+        "conversion": "cached-pdf"
+      },
+      {
+        "type": "file",
+        "name": "02-building-the-email-agent-02.pptx",
+        "path": "slides/02-building-the-email-agent-02.pptx",
+        "ext": ".pptx",
+        "size": 1782015,
+        "pdfPath": "data/slides/02-building-the-email-agent-02.pdf",
+        "conversion": "cached-pdf"
+      },
+      {
+        "type": "file",
+        "name": "03-automated-email-sender-agent-03.pptx",
+        "path": "slides/03-automated-email-sender-agent-03.pptx",
+        "ext": ".pptx",
+        "size": 1310748,
+        "pdfPath": "data/slides/03-automated-email-sender-agent-03.pdf",
+        "conversion": "cached-pdf"
+      },
+      {
+        "type": "file",
+        "name": "04-building-the-email-triage-agent.pptx",
+        "path": "slides/04-building-the-email-triage-agent.pptx",
+        "ext": ".pptx",
+        "size": 1685221,
+        "pdfPath": "data/slides/04-building-the-email-triage-agent.pdf",
+        "conversion": "cached-pdf"
+      }
+    ]
+  },
+  {
+    "type": "dir",
+    "name": "labs",
+    "path": "labs",
+    "children": [
+      {
+        "type": "dir",
+        "name": "00-supporting-material",
+        "path": "labs/00-supporting-material",
+        "children": [
+          {
+            "type": "dir",
+            "name": "01-numpy",
+            "path": "labs/00-supporting-material/01-numpy",
+            "children": [
+              {
+                "type": "file",
+                "name": "Array splicing.png",
+                "path": "labs/00-supporting-material/01-numpy/Array splicing.png",
+                "ext": ".png",
+                "size": 91326
+              },
+              {
+                "type": "file",
+                "name": "Broadcasting.ipynb",
+                "path": "labs/00-supporting-material/01-numpy/Broadcasting.ipynb",
+                "ext": ".ipynb",
+                "size": 8694
+              },
+              {
+                "type": "file",
+                "name": "indexingANdSclicing.ipynb",
+                "path": "labs/00-supporting-material/01-numpy/indexingANdSclicing.ipynb",
+                "ext": ".ipynb",
+                "size": 9950
+              },
+              {
+                "type": "file",
+                "name": "multidymantional.ipynb",
+                "path": "labs/00-supporting-material/01-numpy/multidymantional.ipynb",
+                "ext": ".ipynb",
+                "size": 5783
+              },
+              {
+                "type": "file",
+                "name": "numpy_arrays.ipynb",
+                "path": "labs/00-supporting-material/01-numpy/numpy_arrays.ipynb",
+                "ext": ".ipynb",
+                "size": 9126
+              },
+              {
+                "type": "file",
+                "name": "NumpyDataTypes.ipynb",
+                "path": "labs/00-supporting-material/01-numpy/NumpyDataTypes.ipynb",
+                "ext": ".ipynb",
+                "size": 5131
+              },
+              {
+                "type": "file",
+                "name": "speedtest.ipynb",
+                "path": "labs/00-supporting-material/01-numpy/speedtest.ipynb",
+                "ext": ".ipynb",
+                "size": 6093
+              }
+            ]
+          },
+          {
+            "type": "dir",
+            "name": "02-pandas",
+            "path": "labs/00-supporting-material/02-pandas",
+            "children": [
+              {
+                "type": "file",
+                "name": "Aggregation-and-Grouping.ipynb",
+                "path": "labs/00-supporting-material/02-pandas/Aggregation-and-Grouping.ipynb",
+                "ext": ".ipynb",
+                "size": 23392
+              },
+              {
+                "type": "file",
+                "name": "Data-Cleaning-and-preprocessing.ipynb",
+                "path": "labs/00-supporting-material/02-pandas/Data-Cleaning-and-preprocessing.ipynb",
+                "ext": ".ipynb",
+                "size": 84862
+              },
+              {
+                "type": "file",
+                "name": "Data-Selection-Filtering.ipynb",
+                "path": "labs/00-supporting-material/02-pandas/Data-Selection-Filtering.ipynb",
+                "ext": ".ipynb",
+                "size": 50439
+              },
+              {
+                "type": "file",
+                "name": "Data-Transformation.ipynb",
+                "path": "labs/00-supporting-material/02-pandas/Data-Transformation.ipynb",
+                "ext": ".ipynb",
+                "size": 71765
+              },
+              {
+                "type": "file",
+                "name": "data.csv",
+                "path": "labs/00-supporting-material/02-pandas/data.csv",
+                "ext": ".csv",
+                "size": 90
+              },
+              {
+                "type": "file",
+                "name": "data.json",
+                "path": "labs/00-supporting-material/02-pandas/data.json",
+                "ext": ".json",
+                "size": 155
+              },
+              {
+                "type": "file",
+                "name": "data_1.csv",
+                "path": "labs/00-supporting-material/02-pandas/data_1.csv",
+                "ext": ".csv",
+                "size": 642
+              },
+              {
+                "type": "file",
+                "name": "data_cleaning_sample.csv",
+                "path": "labs/00-supporting-material/02-pandas/data_cleaning_sample.csv",
+                "ext": ".csv",
+                "size": 439
+              },
+              {
+                "type": "file",
+                "name": "data_updated.csv",
+                "path": "labs/00-supporting-material/02-pandas/data_updated.csv",
+                "ext": ".csv",
+                "size": 486
+              },
+              {
+                "type": "file",
+                "name": "dataframe.ipynb",
+                "path": "labs/00-supporting-material/02-pandas/dataframe.ipynb",
+                "ext": ".ipynb",
+                "size": 30305
+              },
+              {
+                "type": "file",
+                "name": "Fast-EntryTest.questions.json",
+                "path": "labs/00-supporting-material/02-pandas/Fast-EntryTest.questions.json",
+                "ext": ".json",
+                "size": 4213
+              },
+              {
+                "type": "file",
+                "name": "Getting Started.ipynb",
+                "path": "labs/00-supporting-material/02-pandas/Getting Started.ipynb",
+                "ext": ".ipynb",
+                "size": 7573
+              },
+              {
+                "type": "file",
+                "name": "Leetcode.py",
+                "path": "labs/00-supporting-material/02-pandas/Leetcode.py",
+                "ext": ".py",
+                "size": 394
+              },
+              {
+                "type": "file",
+                "name": "main.ipynb",
+                "path": "labs/00-supporting-material/02-pandas/main.ipynb",
+                "ext": ".ipynb",
+                "size": 2574
+              },
+              {
+                "type": "file",
+                "name": "Melt-and-Pivot (1).ipynb",
+                "path": "labs/00-supporting-material/02-pandas/Melt-and-Pivot (1).ipynb",
+                "ext": ".ipynb",
+                "size": 13159
+              },
+              {
+                "type": "file",
+                "name": "Melt-and-Pivot.ipynb",
+                "path": "labs/00-supporting-material/02-pandas/Melt-and-Pivot.ipynb",
+                "ext": ".ipynb",
+                "size": 21624
+              },
+              {
+                "type": "file",
+                "name": "MergingandJoining.ipynb",
+                "path": "labs/00-supporting-material/02-pandas/MergingandJoining.ipynb",
+                "ext": ".ipynb",
+                "size": 23547
+              },
+              {
+                "type": "file",
+                "name": "my.json",
+                "path": "labs/00-supporting-material/02-pandas/my.json",
+                "ext": ".json",
+                "size": 1085
+              },
+              {
+                "type": "file",
+                "name": "test.json",
+                "path": "labs/00-supporting-material/02-pandas/test.json",
+                "ext": ".json",
+                "size": 2332
+              },
+              {
+                "type": "file",
+                "name": "Working-with-CSVs.ipynb",
+                "path": "labs/00-supporting-material/02-pandas/Working-with-CSVs.ipynb",
+                "ext": ".ipynb",
+                "size": 29408
+              }
+            ]
+          },
+          {
+            "type": "dir",
+            "name": "03-matplotlib",
+            "path": "labs/00-supporting-material/03-matplotlib",
+            "children": [
+              {
+                "type": "file",
+                "name": "Assignment1.py",
+                "path": "labs/00-supporting-material/03-matplotlib/Assignment1.py",
+                "ext": ".py",
+                "size": 699
+              },
+              {
+                "type": "file",
+                "name": "BarPlot.ipynb",
+                "path": "labs/00-supporting-material/03-matplotlib/BarPlot.ipynb",
+                "ext": ".ipynb",
+                "size": 143619
+              },
+              {
+                "type": "file",
+                "name": "IntroductiontoMatplotlib.ipynb",
+                "path": "labs/00-supporting-material/03-matplotlib/IntroductiontoMatplotlib.ipynb",
+                "ext": ".ipynb",
+                "size": 614931
+              },
+              {
+                "type": "file",
+                "name": "plot.py",
+                "path": "labs/00-supporting-material/03-matplotlib/plot.py",
+                "ext": ".py",
+                "size": 285
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "dir",
+        "name": "01-data-handling",
+        "path": "labs/01-data-handling",
+        "children": [
+          {
+            "type": "dir",
+            "name": "Mac",
+            "path": "labs/01-data-handling/Mac",
+            "children": [
+              {
+                "type": "file",
+                "name": "Lab01.ipynb",
+                "path": "labs/01-data-handling/Mac/Lab01.ipynb",
+                "ext": ".ipynb",
+                "size": 6312
+              },
+              {
+                "type": "file",
+                "name": "Lab02.ipynb",
+                "path": "labs/01-data-handling/Mac/Lab02.ipynb",
+                "ext": ".ipynb",
+                "size": 6490
+              }
+            ]
+          },
+          {
+            "type": "file",
+            "name": "datahandling.ipynb",
+            "path": "labs/01-data-handling/datahandling.ipynb",
+            "ext": ".ipynb",
+            "size": 33857
+          },
+          {
+            "type": "file",
+            "name": "lab1_histogram.png",
+            "path": "labs/01-data-handling/lab1_histogram.png",
+            "ext": ".png",
+            "size": 19473
+          }
+        ]
+      },
+      {
+        "type": "dir",
+        "name": "02-lab-02",
+        "path": "labs/02-lab-02",
+        "children": [
+          {
+            "type": "file",
+            "name": "Lab02.ipynb",
+            "path": "labs/02-lab-02/Lab02.ipynb",
+            "ext": ".ipynb",
+            "size": 130560
+          }
+        ]
+      },
+      {
+        "type": "dir",
+        "name": "03-search-bfs-dfs",
+        "path": "labs/03-search-bfs-dfs",
+        "children": [
+          {
+            "type": "dir",
+            "name": "LabTask",
+            "path": "labs/03-search-bfs-dfs/LabTask",
+            "children": [
+              {
+                "type": "dir",
+                "name": "24014119-131",
+                "path": "labs/03-search-bfs-dfs/LabTask/24014119-131",
+                "children": [
+                  {
+                    "type": "file",
+                    "name": "Code.ipynb",
+                    "path": "labs/03-search-bfs-dfs/LabTask/24014119-131/Code.ipynb",
+                    "ext": ".ipynb",
+                    "size": 47308
+                  },
+                  {
+                    "type": "file",
+                    "name": "graph.png",
+                    "path": "labs/03-search-bfs-dfs/LabTask/24014119-131/graph.png",
+                    "ext": ".png",
+                    "size": 77120
+                  }
+                ]
+              },
+              {
+                "type": "file",
+                "name": "TaskDetails.md",
+                "path": "labs/03-search-bfs-dfs/LabTask/TaskDetails.md",
+                "ext": ".md",
+                "size": 0
+              }
+            ]
+          },
+          {
+            "type": "file",
+            "name": "Lab03.ipynb",
+            "path": "labs/03-search-bfs-dfs/Lab03.ipynb",
+            "ext": ".ipynb",
+            "size": 83239
+          },
+          {
+            "type": "file",
+            "name": "lab3_bfs.png",
+            "path": "labs/03-search-bfs-dfs/lab3_bfs.png",
+            "ext": ".png",
+            "size": 13128
+          },
+          {
+            "type": "file",
+            "name": "lab3_dfs.png",
+            "path": "labs/03-search-bfs-dfs/lab3_dfs.png",
+            "ext": ".png",
+            "size": 13246
+          }
+        ]
+      },
+      {
+        "type": "dir",
+        "name": "04-lab-04",
+        "path": "labs/04-lab-04",
+        "children": [
+          {
+            "type": "file",
+            "name": "Code.ipynb",
+            "path": "labs/04-lab-04/Code.ipynb",
+            "ext": ".ipynb",
+            "size": 15784
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "dir",
+    "name": "agents",
+    "path": "agents",
+    "children": [
+      {
+        "type": "dir",
+        "name": "01-prompt-and-llm-agent",
+        "path": "agents/01-prompt-and-llm-agent",
+        "children": [
+          {
+            "type": "file",
+            "name": ".env.example",
+            "path": "agents/01-prompt-and-llm-agent/.env.example",
+            "ext": ".env.example",
+            "size": 19
+          },
+          {
+            "type": "file",
+            "name": "Lab1_v1_Prebuilt_Templates.ipynb",
+            "path": "agents/01-prompt-and-llm-agent/Lab1_v1_Prebuilt_Templates.ipynb",
+            "ext": ".ipynb",
+            "size": 22232
+          },
+          {
+            "type": "file",
+            "name": "Lab1_v2_Ollama_Local_LLM.ipynb",
+            "path": "agents/01-prompt-and-llm-agent/Lab1_v2_Ollama_Local_LLM.ipynb",
+            "ext": ".ipynb",
+            "size": 12263
+          },
+          {
+            "type": "file",
+            "name": "Lab1_v3_OpenRouter_Free_LLM.ipynb",
+            "path": "agents/01-prompt-and-llm-agent/Lab1_v3_OpenRouter_Free_LLM.ipynb",
+            "ext": ".ipynb",
+            "size": 13113
+          },
+          {
+            "type": "file",
+            "name": "requirements.txt",
+            "path": "agents/01-prompt-and-llm-agent/requirements.txt",
+            "ext": ".txt",
+            "size": 53
+          }
+        ]
+      },
+      {
+        "type": "dir",
+        "name": "02-email-sender-agent",
+        "path": "agents/02-email-sender-agent",
+        "children": [
+          {
+            "type": "file",
+            "name": ".env.example",
+            "path": "agents/02-email-sender-agent/.env.example",
+            "ext": ".env.example",
+            "size": 68
+          },
+          {
+            "type": "file",
+            "name": "Lab2_Email_Sender_Agent.ipynb",
+            "path": "agents/02-email-sender-agent/Lab2_Email_Sender_Agent.ipynb",
+            "ext": ".ipynb",
+            "size": 23098
+          },
+          {
+            "type": "file",
+            "name": "Lab2_v2_Gmail_SMTP_Email_Sender.ipynb",
+            "path": "agents/02-email-sender-agent/Lab2_v2_Gmail_SMTP_Email_Sender.ipynb",
+            "ext": ".ipynb",
+            "size": 15066
+          },
+          {
+            "type": "file",
+            "name": "Lab2_v3_Gmail_HTML_Email_Sender.ipynb",
+            "path": "agents/02-email-sender-agent/Lab2_v3_Gmail_HTML_Email_Sender.ipynb",
+            "ext": ".ipynb",
+            "size": 17824
+          },
+          {
+            "type": "file",
+            "name": "requirements.txt",
+            "path": "agents/02-email-sender-agent/requirements.txt",
+            "ext": ".txt",
+            "size": 53
+          }
+        ]
+      },
+      {
+        "type": "dir",
+        "name": "03-email-triage-agent",
+        "path": "agents/03-email-triage-agent",
+        "children": [
+          {
+            "type": "dir",
+            "name": "triage_app",
+            "path": "agents/03-email-triage-agent/triage_app",
+            "children": [
+              {
+                "type": "file",
+                "name": ".env.example",
+                "path": "agents/03-email-triage-agent/triage_app/.env.example",
+                "ext": ".env.example",
+                "size": 435
+              },
+              {
+                "type": "file",
+                "name": "__init__.py",
+                "path": "agents/03-email-triage-agent/triage_app/__init__.py",
+                "ext": ".py",
+                "size": 45
+              },
+              {
+                "type": "file",
+                "name": "categorizer.py",
+                "path": "agents/03-email-triage-agent/triage_app/categorizer.py",
+                "ext": ".py",
+                "size": 11729
+              },
+              {
+                "type": "file",
+                "name": "dashboard.html",
+                "path": "agents/03-email-triage-agent/triage_app/dashboard.html",
+                "ext": ".html",
+                "size": 19522
+              },
+              {
+                "type": "file",
+                "name": "email_sender.py",
+                "path": "agents/03-email-triage-agent/triage_app/email_sender.py",
+                "ext": ".py",
+                "size": 5638
+              },
+              {
+                "type": "file",
+                "name": "gmail_client.py",
+                "path": "agents/03-email-triage-agent/triage_app/gmail_client.py",
+                "ext": ".py",
+                "size": 14249
+              },
+              {
+                "type": "file",
+                "name": "LAB03_EXPLANATION_AND_PRESENTATION.md",
+                "path": "agents/03-email-triage-agent/triage_app/LAB03_EXPLANATION_AND_PRESENTATION.md",
+                "ext": ".md",
+                "size": 13031
+              },
+              {
+                "type": "file",
+                "name": "main.py",
+                "path": "agents/03-email-triage-agent/triage_app/main.py",
+                "ext": ".py",
+                "size": 9428
+              },
+              {
+                "type": "file",
+                "name": "README.md",
+                "path": "agents/03-email-triage-agent/triage_app/README.md",
+                "ext": ".md",
+                "size": 3126
+              },
+              {
+                "type": "file",
+                "name": "reply_writer.py",
+                "path": "agents/03-email-triage-agent/triage_app/reply_writer.py",
+                "ext": ".py",
+                "size": 8296
+              },
+              {
+                "type": "file",
+                "name": "requirements.txt",
+                "path": "agents/03-email-triage-agent/triage_app/requirements.txt",
+                "ext": ".txt",
+                "size": 184
+              },
+              {
+                "type": "file",
+                "name": "web_server.py",
+                "path": "agents/03-email-triage-agent/triage_app/web_server.py",
+                "ext": ".py",
+                "size": 14896
+              }
+            ]
+          },
+          {
+            "type": "file",
+            "name": "Lab3_v1_Keyword_Inbox_Triage.ipynb",
+            "path": "agents/03-email-triage-agent/Lab3_v1_Keyword_Inbox_Triage.ipynb",
+            "ext": ".ipynb",
+            "size": 8934
+          },
+          {
+            "type": "file",
+            "name": "Lab3_v2_Ollama_Email_Triage_Agent.ipynb",
+            "path": "agents/03-email-triage-agent/Lab3_v2_Ollama_Email_Triage_Agent.ipynb",
+            "ext": ".ipynb",
+            "size": 5788
+          },
+          {
+            "type": "file",
+            "name": "Lab3_v3_Gmail_API_Triage_And_Reply_Agent.ipynb",
+            "path": "agents/03-email-triage-agent/Lab3_v3_Gmail_API_Triage_And_Reply_Agent.ipynb",
+            "ext": ".ipynb",
+            "size": 6384
+          },
+          {
+            "type": "file",
+            "name": "Orignal.ipynb",
+            "path": "agents/03-email-triage-agent/Orignal.ipynb",
+            "ext": ".ipynb",
+            "size": 18397
+          }
+        ]
+      },
+      {
+        "type": "file",
+        "name": "04-support-chatbot-with-memory.ipynb",
+        "path": "agents/04-support-chatbot-with-memory.ipynb",
+        "ext": ".ipynb",
+        "size": 20081
+      },
+      {
+        "type": "file",
+        "name": "05-tool-using-agent.ipynb",
+        "path": "agents/05-tool-using-agent.ipynb",
+        "ext": ".ipynb",
+        "size": 19247
+      },
+      {
+        "type": "file",
+        "name": "06-daily-planner-agent.ipynb",
+        "path": "agents/06-daily-planner-agent.ipynb",
+        "ext": ".ipynb",
+        "size": 18486
+      },
+      {
+        "type": "file",
+        "name": "07-meeting-summarizer-agent.ipynb",
+        "path": "agents/07-meeting-summarizer-agent.ipynb",
+        "ext": ".ipynb",
+        "size": 20426
+      },
+      {
+        "type": "file",
+        "name": "08-multi-agent-workflow.ipynb",
+        "path": "agents/08-multi-agent-workflow.ipynb",
+        "ext": ".ipynb",
+        "size": 27563
+      }
+    ]
+  },
+  {
+    "type": "dir",
+    "name": "tasks",
+    "path": "tasks",
+    "children": [
+      {
+        "type": "dir",
+        "name": "01-github-profile",
+        "path": "tasks/01-github-profile",
+        "children": [
+          {
+            "type": "file",
+            "name": "form-example.png",
+            "path": "tasks/01-github-profile/form-example.png",
+            "ext": ".png",
+            "size": 205346
+          },
+          {
+            "type": "file",
+            "name": "README.md",
+            "path": "tasks/01-github-profile/README.md",
+            "ext": ".md",
+            "size": 1238
+          }
+        ]
+      },
+      {
+        "type": "dir",
+        "name": "02-group-setup",
+        "path": "tasks/02-group-setup",
+        "children": [
+          {
+            "type": "file",
+            "name": "README.md",
+            "path": "tasks/02-group-setup/README.md",
+            "ext": ".md",
+            "size": 8111
+          },
+          {
+            "type": "file",
+            "name": "terminal-example.png",
+            "path": "tasks/02-group-setup/terminal-example.png",
+            "ext": ".png",
+            "size": 786975
+          },
+          {
+            "type": "file",
+            "name": "verify.sh",
+            "path": "tasks/02-group-setup/verify.sh",
+            "ext": ".sh",
+            "size": 1924
+          }
+        ]
+      },
+      {
+        "type": "dir",
+        "name": "03-proposal",
+        "path": "tasks/03-proposal",
+        "children": [
+          {
+            "type": "file",
+            "name": "example-proposal.md",
+            "path": "tasks/03-proposal/example-proposal.md",
+            "ext": ".md",
+            "size": 5115
+          },
+          {
+            "type": "file",
+            "name": "proposal-template.md",
+            "path": "tasks/03-proposal/proposal-template.md",
+            "ext": ".md",
+            "size": 2993
+          },
+          {
+            "type": "file",
+            "name": "README.md",
+            "path": "tasks/03-proposal/README.md",
+            "ext": ".md",
+            "size": 10582
+          }
+        ]
+      },
+      {
+        "type": "file",
+        "name": "README.md",
+        "path": "tasks/README.md",
+        "ext": ".md",
+        "size": 813
+      }
+    ]
+  }
+]
